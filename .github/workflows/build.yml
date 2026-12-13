@@ -1,0 +1,21 @@
+name: build-plugin
+
+on:
+  repository_dispatch:
+    types: [build-plugin]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload plugin artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gzhmod
+          path: |
+            **/*.dylib
+            **/*.zip
+          retention-days: 7
